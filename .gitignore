@@ -1,8 +1,18 @@
+# Java build output
 *.class
-.test-bin/
+*.jar
 out/
+.test-bin/
+
+# Temporary files and interrupted saves
 *.new
 .pending/
+*.log
+*.tmp
+
+# Editor and operating system files
 .idea/
 .vscode/
 *.iml
+.DS_Store
+Thumbs.db

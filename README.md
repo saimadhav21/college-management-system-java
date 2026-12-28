@@ -11,7 +11,7 @@ javac Main.java
 java Main
 ```
 
-The Java compiler finds the imported package sources automatically. The program reads and writes the `data` folder. Use `java Main my-data` to select a separate data directory.
+The Java compiler finds the imported package sources automatically. Compilation creates generated .class files, which are excluded from Git. To keep the source folders clean, you can instead run `javac -d out Main.java` and `java -cp out Main`. The program reads and writes the `data` folder. Use `java Main my-data` to select a separate data directory.
 
 ## Demo accounts
 
