@@ -1,35 +1,17 @@
 # College Management System
 
-A standalone Java 17 console application for managing students, fees, marks and staff payroll. It runs in Windows CMD, PowerShell or any terminal with a JDK installed. Records are stored in local UTF-8 text files.
+A Java 17 console application for student records, fees, marks and staff payroll. The program runs in CMD and stores records in local text files.
 
-## Features
+## Run in CMD
 
-- **Admin** — add, edit, delete and search students; assess and collect fees; search transactions and view dues; enter marks and find backlogs; manage staff and process salary receipts.
-- **Student** — sign in, view personal details, marks, payment history and dues, and change password.
-- **Staff** — sign in, view personal details, salary history and individual receipts.
-- **Storage** — linked lists in memory, validated inputs, explicit saves, and a recoverable file journal.
-
-## Requirements
-
-- JDK 17 or later
-- A terminal
-
-## Run locally
-
-Open CMD in the project directory and run
+Install JDK 17 or later and open CMD in the project folder.
 
 ```cmd
-javac CollegeManagementSystem.java
-java CollegeManagementSystem
+javac Main.java
+java Main
 ```
 
-The program reads and writes the `data` directory. To keep a separate set of records, use
-
-```cmd
-java CollegeManagementSystem my-data
-```
-
-A new directory starts with the default administrator account. Select **Save changes** from the dashboard to persist edits.
+The Java compiler finds the imported package sources automatically. The program reads and writes the `data` folder. Use `java Main my-data` to select a separate data directory.
 
 ## Demo accounts
 
@@ -39,91 +21,94 @@ A new directory starts with the default administrator account. Select **Save cha
 | Student | S101 or S102 | student123 |
 | Staff | E101 or E102 | staff123 |
 
-All bundled records are fictional. Passwords are stored as readable text for this academic demonstration. Do not use real personal information or production credentials.
+The bundled records are fictional. Passwords are readable in the local text files, so use demonstration data and credentials only.
 
-## Example session
-
-```text
-========== College Management System ==========
-1. Admin login
-2. Student login
-3. Staff login
-4. Exit
-Choice: 1
-Admin ID: admin
-Password: admin123
-Login successful.
-```
-
-## Business rules
-
-- Student and staff IDs must be unique. Student contact numbers contain exactly 10 digits.
-- Fees are assessed separately for bus, library, laboratory and exam. Payments must be positive and cannot exceed the outstanding category balance.
-- Marks range from 0 to 100. Scores below 40 are backlogs. A subject can be entered once per student and semester.
-- Monthly payroll uses basic salary, HRA at 20% of basic, TA at 5%, TDS at 10%, and loss of pay based on a 30-day month. Net salary is basic plus HRA and TA minus TDS and loss of pay.
-- Records with associated financial or marks history cannot be deleted. Salary receipts are unique per staff member and month.
-
-## Project layout
+## Project structure
 
 ```text
-CollegeManagementSystem.java  Standalone CMD application
-src/
-  Main.java                   Modular Swing entry point
-  model/                      Student, staff, fees, marks and salary records
-  repository/                 Text storage and snapshot recovery
-  service/                    Business logic and validation
-  ui/                         Swing screens
-test/
-  OperationsTest.java         Modular business-logic tests
-  Seed.java                   Fictional data generator
-tests/
-  ConsoleSmokeTest.java       Standalone console test
-data/                         Fictional demonstration records
-build.ps1                     Optional modular build and test
-run.ps1                       Optional modular Swing launcher
-.github/workflows/java.yml    Automated Java checks
+CollegeManagementSystem/
+├── Main.java
+├── Admin/
+│   ├── AdminFeeManagement.java
+│   ├── AdminHomeScreen.java
+│   ├── AdminLogin.java
+│   ├── AdminMarksManagement.java
+│   ├── AdminStaffManagement.java
+│   └── AdminStudentManagement.java
+├── Student/
+│   ├── StudentFeeDetails.java
+│   ├── StudentHomeScreen.java
+│   ├── StudentLogin.java
+│   ├── StudentMarksDetails.java
+│   └── StudentProfile.java
+├── Staff/
+│   ├── SalaryManagement.java
+│   ├── StaffDetails.java
+│   ├── StaffHomeScreen.java
+│   ├── StaffLogin.java
+│   └── StaffManagement.java
+├── FeeManagement/
+│   ├── DisplayDues.java
+│   ├── MakePayment.java
+│   ├── PaymentRecord.java
+│   └── ViewPaymentHistory.java
+├── Database/
+│   ├── DatabaseConnection.java
+│   ├── BaseRepository.java
+│   ├── Snapshot.java
+│   ├── FeeRepository.java
+│   ├── MarksRepository.java
+│   ├── StaffRepository.java
+│   └── StudentRepository.java
+├── Models/
+│   ├── Category.java
+│   ├── FeeAccount.java
+│   ├── Marks.java
+│   ├── Payment.java
+│   ├── Salary.java
+│   ├── Staff.java
+│   └── Student.java
+├── Utils/
+│   ├── Console.java
+│   ├── Constants.java
+│   ├── FileHandler.java
+│   └── Validation.java
+├── data/
+├── tests/
+└── README.md
 ```
 
-The standalone CMD program is the primary entry point. The modular Swing implementation is included for reference and can be built separately. Both versions use the same text-file format. Run one version at a time against a data directory.
+The `Database` package contains text-file repositories and a file connection class. No database server or database library is used. Records are held in linked lists and saved from the dashboard.
 
-## Optional modular version
+## Features
 
-From PowerShell, run
+- Admin manages students, fee assessments and payments, marks and backlogs, staff and salary receipts.
+- Students view their profile, marks, payments and dues and can change their password.
+- Staff view their profile, salary history and individual receipts.
+- IDs are unique, contact numbers contain 10 digits, marks range from 0 to 100, and payments cannot exceed the outstanding category balance.
+- Marks below 40 are backlogs. Payroll uses HRA of 20% of basic, TA of 5%, TDS of 10%, and loss of pay based on a 30-day month.
 
-```powershell
-.\build.ps1 -Test
-.\run.ps1
-```
+## Storage
 
-To compile and run the modular version directly in CMD
-
-```cmd
-javac -d out -sourcepath src src\Main.java
-java -cp out Main
-```
-
-The modular tests can also be compiled with `build.ps1 -Test`. The console test instructions below apply to the standalone application.
-
-## Text files
-
-| File | Contents |
+| File | Purpose |
 | --- | --- |
 | studentlist.txt | Student profiles and login details |
-| studentfee.txt | Fee assessments and payment transactions |
-| MarksDetails.txt | Subject marks by student and semester |
+| studentfee.txt | Fee assessments and transactions |
+| MarksDetails.txt | Subject marks |
 | staff.txt | Staff profiles and login details |
 | receipt.txt | Salary receipts |
 | validate.txt | Administrator login |
-| studentids.txt | Derived student ID list |
+| studentids.txt | Derived student IDs |
 | recordcount.txt | Derived counts and latest transaction ID |
 
-The references also call these files `details.txt`, `payments.txt`, `marks_details.txt` and `salinfo.txt`. The application uses the canonical names above. Values are tab-separated with backslash escaping, and monetary amounts are integer cents. A prepared journal is replayed after an interrupted save. Back up the data folder and use one application instance per data folder.
+The reference documents also use `details.txt` for students, `payments.txt` for fees, `marks_details.txt` for marks and `salinfo.txt` for salaries. This application uses the canonical names above. Files are UTF-8, tab-separated, with monetary values in cents. An interrupted prepared save is replayed on startup. Use one application instance per data directory and keep backups.
 
-## Run the test
+## Tests
 
 ```cmd
-javac -d .test-bin CollegeManagementSystem.java tests\ConsoleSmokeTest.java
+javac -Xprefer:source -d .test-bin -sourcepath . Main.java tests\ConsoleSmokeTest.java tests\RepositoryTest.java
 java -cp .test-bin ConsoleSmokeTest
+java -cp .test-bin RepositoryTest
 ```
 
-The test uses a temporary data directory and checks login, student creation, payments, marks, payroll, saving and reopening.
+Tests use temporary data directories. GitHub Actions compiles and runs them on Java 17.

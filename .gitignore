@@ -1,9 +1,8 @@
 *.class
 .test-bin/
+out/
 *.new
 .pending/
 .idea/
 .vscode/
 *.iml
-out/
-.modular-bin/

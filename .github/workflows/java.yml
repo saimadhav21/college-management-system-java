@@ -9,12 +9,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Compile and test console
+      - name: Compile and test
         run: |
-          javac -d .test-bin CollegeManagementSystem.java tests/ConsoleSmokeTest.java
+          javac -Xprefer:source -d .test-bin -sourcepath . Main.java tests/ConsoleSmokeTest.java tests/RepositoryTest.java
           java -cp .test-bin ConsoleSmokeTest
-      - name: Compile and test modular version
-        run: |
-          mkdir -p .modular-bin
-          javac -d .modular-bin $(find src test -name '*.java')
-          java -cp .modular-bin OperationsTest
+          java -cp .test-bin RepositoryTest
