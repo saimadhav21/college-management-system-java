@@ -66,11 +66,43 @@ Login successful.
 ## Project layout
 
 ```text
-CollegeManagementSystem.java  Standalone application and business logic
+CollegeManagementSystem.java  Standalone CMD application
+src/
+  Main.java                   Modular Swing entry point
+  model/                      Student, staff, fees, marks and salary records
+  repository/                 Text storage and snapshot recovery
+  service/                    Business logic and validation
+  ui/                         Swing screens
+test/
+  OperationsTest.java         Modular business-logic tests
+  Seed.java                   Fictional data generator
+tests/
+  ConsoleSmokeTest.java       Standalone console test
 data/                         Fictional demonstration records
-tests/ConsoleSmokeTest.java   Automated console and persistence test
-.github/workflows/java.yml    Java compilation and smoke test on GitHub
+build.ps1                     Optional modular build and test
+run.ps1                       Optional modular Swing launcher
+.github/workflows/java.yml    Automated Java checks
 ```
+
+The standalone CMD program is the primary entry point. The modular Swing implementation is included for reference and can be built separately. Both versions use the same text-file format. Run one version at a time against a data directory.
+
+## Optional modular version
+
+From PowerShell, run
+
+```powershell
+.\build.ps1 -Test
+.\run.ps1
+```
+
+To compile and run the modular version directly in CMD
+
+```cmd
+javac -d out -sourcepath src src\Main.java
+java -cp out Main
+```
+
+The modular tests can also be compiled with `build.ps1 -Test`. The console test instructions below apply to the standalone application.
 
 ## Text files
 

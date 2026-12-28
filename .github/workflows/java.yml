@@ -1,4 +1,4 @@
-name: Java console test
+name: Java tests
 on: [push, pull_request]
 jobs:
   test:
@@ -9,7 +9,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Compile
-        run: javac -d .test-bin CollegeManagementSystem.java tests/ConsoleSmokeTest.java
-      - name: Run smoke test
-        run: java -cp .test-bin ConsoleSmokeTest
+      - name: Compile and test console
+        run: |
+          javac -d .test-bin CollegeManagementSystem.java tests/ConsoleSmokeTest.java
+          java -cp .test-bin ConsoleSmokeTest
+      - name: Compile and test modular version
+        run: |
+          mkdir -p .modular-bin
+          javac -d .modular-bin $(find src test -name '*.java')
+          java -cp .modular-bin OperationsTest
