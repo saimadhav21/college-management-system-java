@@ -1,0 +1,2 @@
+E102	Arun Das	ECE	Lecturer	true	4000000	staff123
+E101	Meera Kumar	CSE	Professor	true	5000000	staff123
